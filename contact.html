@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact ASASAH | Islamic Microfinance</title><meta name="description" content="Contact ASASAH Institute or send a partnership enquiry.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Mulish:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="asasah.css"><style>
+/* Contact page polish: animations are subtle and switched off for reduced-motion users */
+main,footer{position:relative;z-index:1}
+.pts{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.pts::before,.pts::after{content:'';position:absolute;width:520px;height:520px;border-radius:50%;animation:amb 22s ease-in-out infinite alternate}
+.pts::before{left:-160px;top:8%;background:radial-gradient(circle,rgba(212,169,79,.17),transparent 68%)}
+.pts::after{right:-180px;bottom:2%;background:radial-gradient(circle,rgba(40,140,100,.24),transparent 68%);animation-duration:27s;animation-direction:alternate-reverse}
+.pts i{position:absolute;bottom:-12px;border-radius:50%;background:radial-gradient(circle,#f0d28a,rgba(212,169,79,0) 70%);opacity:0;animation:rise linear infinite}
+@keyframes amb{to{transform:translate(160px,-90px) scale(1.18)}}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}12%{opacity:.75}88%{opacity:.45}100%{transform:translate(34px,-108vh);opacity:0}}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes slide{from{opacity:0;transform:translateX(-46px)}to{opacity:1;transform:none}}
+@keyframes flt{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.ct h1{animation:up .9s ease both;text-shadow:0 0 28px rgba(212,169,79,.25)}
+.ct .lead{animation:up .9s .2s ease both}
+.ct .info{animation:slide .9s .25s ease both}
+[dir=rtl] .ct .info{animation-name:slideR}@keyframes slideR{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
+#f>*{animation:up .7s ease both}
+#f>*:nth-child(1){animation-delay:.35s}#f>*:nth-child(2){animation-delay:.43s}#f>*:nth-child(3){animation-delay:.51s}#f>*:nth-child(4){animation-delay:.59s}#f>*:nth-child(5){animation-delay:.67s}#f>*:nth-child(6){animation-delay:.75s}#f>*:nth-child(7){animation-delay:.83s}
+.ic{display:inline-flex;width:22px;height:22px;margin-inline-end:8px;vertical-align:middle;color:var(--gold);animation:flt 2.8s ease-in-out infinite alternate}
+.ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ic.b{animation-delay:.5s}.ic.c{animation-delay:1s}
+a,button,input,select,textarea,.card,.btn{transition:box-shadow .35s ease,border-color .35s ease,transform .35s ease,background .35s ease,color .3s ease}
+.ct .card:hover{border-color:var(--gold2);box-shadow:0 0 26px rgba(212,169,79,.25)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 22px rgba(240,210,138,.55),0 0 6px rgba(212,169,79,.6)}
+.btn.ghost:hover{background:rgba(212,169,79,.12)}
+input:hover,select:hover,textarea:hover{border-color:var(--gold2)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold2);box-shadow:0 0 0 3px rgba(212,169,79,.22),0 0 18px rgba(212,169,79,.3)}
+a:hover{color:var(--gold2)}
+@media(max-width:760px){.ct .grid{grid-template-columns:1fr!important}.pts::before,.pts::after{width:340px;height:340px}}
+@media(prefers-reduced-motion:reduce){.pts,.pts *{display:none}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<main><section class="ct"><div class="wrap"><h1 style="font-size:clamp(2.2rem,5vw,3.4rem)">Contact Us</h1>
+<p class="lead" style="color:var(--mute);margin:14px 0 30px">Questions or partnership ideas? Send us a message.</p>
+<div class="grid" style="grid-template-columns:1fr 1.4fr;align-items:start">
+<div class="card info"><div class="body"><h3>Syyeda Nida Zehra</h3><p><span class="ic a"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-2v18M12 9h8v12M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/></svg></span>Asasah Institute</p><p><span class="ic b"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><a href="mailto:nidazehra59@gmail.com">nidazehra59@gmail.com</a><br><span class="ic c"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><a href="tel:03468574060">03468574060</a></p><p class="tag">Office address, Google Map and social links will be added once approved by management.</p></div></div>
+<form id="f"><input name="name" placeholder="Name" required><input name="org" placeholder="Organization"><input name="email" type="email" placeholder="Email" required><input name="phone" placeholder="Phone number">
+<select name="subject"><option>General enquiry</option><option>Partnership enquiry</option><option>Islamic microfinance enquiry</option><option>Programme enquiry</option></select>
+<textarea name="msg" rows="5" placeholder="Message" required></textarea><button class="btn">Send message</button></form></div></div></section></main>
+<script src="config.js"></script><script src="app.js"></script><script src="lang.js"></script>
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const w=document.createElement('div');w.className='pts';for(let i=0;i<18;i++){const s=document.createElement('i'),z=2+Math.random()*4;s.style.cssText='left:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+(14+Math.random()*16)+'s;animation-delay:-'+Math.random()*20+'s';w.appendChild(s)}document.body.prepend(w)}
+if(location.hash==='#partner')document.querySelector('select[name=subject]').value='Partnership enquiry';document.getElementById('f').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),b=e.target.querySelector('button');
+if(API){b.textContent='Sending...';try{const r=await call({action:'enquiry',name:d.name,org:d.org,email:d.email,phone:d.phone,subject:d.subject,msg:d.msg});if(r.ok){e.target.outerHTML='<p class="note">Thank you. Your message has been received.</p>';return}}catch(x){}b.textContent='Send message';alert('Could not send. Please email us directly.');return}
+location.href='mailto:'+ORG.email+'?subject='+encodeURIComponent(d.subject+' - '+d.name)+'&body='+encodeURIComponent('Organization: '+d.org+'\nPhone: '+d.phone+'\nEmail: '+d.email+'\n\n'+d.msg)}</script></body></html>

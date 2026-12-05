@@ -1,0 +1,19 @@
+// Shared navbar + footer + editable image slots for every page
+const PAGES=[['index.html','Home'],['about.html','About Us'],['history.html','Our History & Transformation'],['islamic-microfinance.html','Islamic Microfinance'],['programmes.html','Our Programmes'],['impact.html','Our Impact & Achievements'],['reports.html','Reports & Publications'],['news.html','News & Events'],['gallery.html','Media Gallery'],['contact.html','Contact Us']];
+const ORG={name:'ASASAH',person:'Syyeda Nida Zehra',email:'nidazehra59@gmail.com',phone:'03468574060',org:'Asasah Institute'};
+const cur=location.pathname.split('/').pop()||'index.html';
+document.body.insertAdjacentHTML('afterbegin',`<header><div class="wrap bar"><a class="logo" href="index.html">ASASAH</a><button class="burger" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav>${PAGES.map(([h,t])=>`<a href="${h}" class="${h===cur?'on':''}">${t}</a>`).join('')}</nav></div></header>`);
+document.body.insertAdjacentHTML('beforeend',`<footer><div class="wrap"><div class="grid"><div><h3>ASASAH</h3><p class="tag">Islamic microfinance institution, established 2003. Promoting financial inclusion, entrepreneurship and sustainable livelihoods.</p></div><div><h3>Pages</h3>${PAGES.slice(0,6).map(([h,t])=>`<a href="${h}">${t}</a>`).join('')}</div><div><h3>Contact</h3><a>${ORG.org}</a><a href="mailto:${ORG.email}">Email: ${ORG.email}</a><a href="tel:${ORG.phone}">Phone: ${ORG.phone}</a><a href="contact.html#partner">Partner With Us</a></div></div><p class="copy">© @nidazehra 2026. All rights reserved.</p></div></footer>`);
+document.body.insertAdjacentHTML('beforeend',`<div class="fbar"><span>© @nidazehra 2026</span><span>${ORG.org}</span><a href="tel:${ORG.phone}">Phone: ${ORG.phone}</a><a href="mailto:${ORG.email}">Email: ${ORG.email}</a></div>`);
+// Editable image slots. Images live in Google Drive via the Apps Script backend (config.js has the URL).
+const API=window.API_URL||'',S={},pw=()=>sessionStorage.getItem('asasah_pw')||'';
+const call=async o=>(await fetch(API,{method:'POST',body:JSON.stringify(o)})).json();
+const shrink=f=>new Promise(r=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.82))};i.src=URL.createObjectURL(f)});
+function slot(el){const k=el.dataset.slot;el.innerHTML='<span></span>';const t=el.firstChild;
+ const paint=()=>{el.style.backgroundImage=S[k]?`url(${S[k]})`:'';t.textContent=S[k]?'':'Photo placeholder'};
+ const e=document.createElement('button'),d=document.createElement('button');e.className=d.className='ed';e.textContent='Edit image';d.textContent='Delete';d.style.right='100px';
+ e.onclick=()=>{if(!API)return alert('Backend not connected yet (config.js).');const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=async()=>{e.textContent='Uploading...';try{const r=await call({action:'upload',pw:pw(),slot:k,data:await shrink(f.files[0])});r.ok?(S[k]=r.url,paint()):alert(r.error||'Failed')}catch(x){alert('Upload failed')}e.textContent='Edit image'};f.click()};
+ d.onclick=async()=>{if(!confirm('Remove this image?'))return;const r=await call({action:'delete',pw:pw(),slot:k});if(r.ok){S[k]='';paint()}else alert(r.error)};
+ el.append(e,d);paint()}
+(async()=>{if(API)try{Object.assign(S,await (await fetch(API)).json())}catch(e){}
+ document.querySelectorAll('.ph[data-slot]').forEach(slot);if(pw()){document.body.classList.add('admin');document.querySelector('.fbar').insertAdjacentHTML('beforeend','<a href="#" id="lo">Admin logout</a>');document.getElementById('lo').onclick=e=>{e.preventDefault();sessionStorage.clear();location.href='admin.html'}}window.slotsReady=true;window.afterLoad&&afterLoad()})();

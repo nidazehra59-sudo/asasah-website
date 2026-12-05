@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin | ASASAH</title><meta name="robots" content="noindex"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Mulish:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="asasah.css"></head><body><main><section><div class="wrap">
+<h1 style="font-size:2.6rem">Admin Panel</h1>
+<div id="login" style="margin:24px 0"><form onsubmit="return go(event)"><input id="p" type="password" placeholder="Admin password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required><label class="tag" style="display:flex;gap:8px;align-items:center"><input type="checkbox" style="width:auto" onchange="p.type=this.checked?'text':'password'"> Show password</label><button class="btn">Login</button></form></div>
+<div id="panel" style="display:none"><p style="color:var(--mute)">Open any page of the website and use <b>Edit image</b> or <b>Delete</b> on a photo. Enquiries from the Contact page appear below.</p>
+<p style="margin:16px 0"><a class="btn" href="index.html">Go to website</a> <button class="btn ghost" onclick="sessionStorage.clear();location.reload()">Logout</button></p>
+<h2 class="sp">Enquiries</h2><div id="enq" style="overflow-x:auto"></div></div></div></section></main>
+<script src="config.js"></script><script src="app.js"></script><script src="lang.js"></script><script>
+const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+async function show(){document.getElementById('login').style.display='none';document.getElementById('panel').style.display='block';
+ const r=await call({action:'enquiries',pw:pw()});if(!r.ok)return enq.textContent=r.error;
+ const rows=r.rows.filter(x=>x.some(c=>String(c).trim()));const H=['Date','Name','Organization','Email','Phone','Subject','Message'],td='border:1px solid rgba(212,169,79,.3);padding:6px;vertical-align:top',fd=v=>{const d=new Date(v);return isNaN(d)?v:d.toLocaleString()};
+ enq.innerHTML=rows.length?'<table style="width:100%;border-collapse:collapse;font-size:.9rem"><tr>'+H.map(c=>'<th style="'+td+';text-align:left;color:var(--gold2)">'+c+'</th>').join('')+'</tr>'+rows.map(x=>'<tr>'+x.map((c,i)=>'<td style="'+td+'">'+esc(i===0?fd(c):c)+'</td>').join('')+'</tr>').join('')+'</table>':'No enquiries yet.'}
+async function go(e){e.preventDefault();if(!API)return alert('Backend not connected yet. Add the URL in config.js first.');
+ const v=p.value.trim();let r;try{r=await call({action:'check',pw:v})}catch(x){return alert('Could not reach the server. Check your internet connection and try again.')}
+ if(r.ok){sessionStorage.setItem('asasah_pw',v);show()}else alert(r.error||'Wrong password. Check capital and small letters.')}
+if(pw())show();</script></body></html>
